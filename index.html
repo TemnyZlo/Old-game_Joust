@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOUST IMPACT - Cosmic Gaming Protocol</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+    <div class="cosmic-particles"></div>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active holo-panel">
+            <div class="loading-content">
+                <h1>JOUST IMPACT</h1>
+                <p>COSMIC PROTOCOL INITIALIZING...</p>
+                <div class="loading-spinner"></div>
+                <div class="loading-progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <div class="menu-container holo-panel">
+                <header class="game-header">
+                    <h1>JOUST IMPACT</h1>
+                    <p class="tagline">EXPLORE • UNITE • TRANSCEND</p>
+                </header>
+
+                <div class="menu-content">
+                    <div class="player-info" id="player-info" style="display: none;">
+                        <div class="avatar-container">
+                            <div class="avatar" id="player-avatar"></div>
+                            <div class="player-details">
+                                <h3 id="player-name"></h3>
+                                <div class="badges" id="player-badges"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-section" id="auth-section">
+                        <div class="auth-form">
+                            <input type="text" id="username-input" placeholder="ENTER COSMIC SIGNATURE..." maxlength="20">
+                            <button id="login-btn" class="btn primary">SYNC WITH COSMOS</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-buttons" id="menu-buttons" style="display: none;">
+                        <button id="play-btn" class="btn primary">ENTER THE VOID</button>
+                        <button id="impact-btn" class="btn secondary">COSMIC STATUS</button>
+                        <button id="settings-btn" class="btn secondary">SPACE-SETTINGS</button>
+                    </div>
+
+                    <div class="impact-preview">
+                        <h3>GALACTIC HARMONY STATUS</h3>
+                        <div class="impact-stats">
+                            <div class="stat">
+                                <span class="value" id="trees-planted">1,247</span>
+                                <span class="label">STARS ALIGNED</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="awareness-raised">89%</span>
+                                <span class="label">COSMIC HARMONY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-ui">
+                <div class="game-info">
+                    <div class="player-scores">
+                        <div class="score-item">
+                            <span class="player-name" id="p1-name">Player 1</span>
+                            <span class="score" id="p1-score">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="player-name" id="p2-name">Player 2</span>
+                            <span class="score" id="p2-score">0</span>
+                        </div>
+                    </div>
+                    <div class="round-info">
+                        <span id="round-counter">ROUND 1</span>
+                    </div>
+                </div>
+                <canvas id="game-canvas" width="800" height="600"></canvas>
+                <div class="game-controls">
+                    <div class="control-hint">
+                        <p>PILOT 1: WASD + SPACE</p>
+                        <p>PILOT 2: ARROWS + ENTER</p>
+                    </div>
+                    <div class="control-buttons">
+                        <button id="pause-btn" class="btn small">STASIS</button>
+                        <button id="mute-btn" class="btn small secondary">🔊 AUDIO</button>
+                        <button id="quit-btn" class="btn small secondary">RETURN TO STATION</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Dashboard -->
+        <div id="impact-screen" class="screen">
+            <div class="impact-container">
+                <header class="impact-header">
+                    <h2>COSMIC STATUS</h2>
+                    <button id="back-to-menu" class="btn secondary">RETURN TO STATION</button>
+                </header>
+
+                <div class="impact-content">
+                    <div class="impact-section">
+                        <h3>STELLAR REGENERATION</h3>
+                        <div class="impact-grid">
+                            <div class="impact-card">
+                                <div class="icon">⭐</div>
+                                <h4>ENERGY ABSORPTION</h4>
+                                <p class="value">2.3 kg CO₂</p>
+                                <p class="description">Cosmic gaming sessions enhance stellar energy collection processes</p>
+                            </div>
+                            <div class="impact-card">
+                                <div class="icon">🌌</div>
+                                <h4>QUANTUM ENERGY</h4>
+                                <p class="value">100%</p>
+                                <p class="description">Quantum energy harvesting from cosmic phenomena</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="impact-section">
+                        <h3>GALACTIC UNITY</h3>
+                        <div class="impact-grid">
+                            <div class="impact-card">
+                                <div class="icon">🚀</div>
+                                <h4>COLLECTIVE EXPLORATION</h4>
+                                <p class="value">EVERY SESSION</p>
+                                <p class="description">Cosmic networks connect diverse civilizations through shared space experiences</p>
+                            </div>
+                            <div class="impact-card">
+                                <div class="icon">⚖️</div>
+                                <h4>COSMIC BALANCE</h4>
+                                <p class="value">PROTOCOL ACTIVE</p>
+                                <p class="description">Universe-inspired fairness ensures harmony for all space travelers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="badges-section">
+                        <h3>COSMIC ACHIEVEMENTS</h3>
+                        <div class="badges-grid" id="all-badges">
+                            <!-- Badges will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen">
+            <div class="game-over-container">
+                <h2 id="game-over-title">CYCLE COMPLETE</h2>
+                <div class="final-scores">
+                    <div class="winner-announcement" id="winner-announcement"></div>
+                    <div class="scores-summary">
+                        <div class="score-final">
+                            <span id="final-p1-name">Player 1</span>
+                            <span id="final-p1-score">0</span>
+                        </div>
+                        <div class="score-final">
+                            <span id="final-p2-name">Player 2</span>
+                            <span id="final-p2-score">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-earned">
+                    <h3>COSMOS ENHANCED</h3>
+                    <div class="earned-stats">
+                        <div class="earned-stat">
+                            <span class="icon">🌌</span>
+                            <span class="text">+0.1 QUANTUM UNITS GENERATED</span>
+                        </div>
+                        <div class="earned-stat">
+                            <span class="icon">🚀</span>
+                            <span class="text">COSMIC BONDS STRENGTHENED</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-over-buttons">
+                    <button id="play-again-btn" class="btn primary">NEW COSMIC CYCLE</button>
+                    <button id="menu-btn" class="btn secondary">RETURN TO STATION</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

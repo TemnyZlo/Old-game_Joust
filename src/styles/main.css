@@ -1,0 +1,1490 @@
+/* Epic Sci-Fi Space Theme - Cosmic Gaming Interface */
+:root {
+  /* Cosmic Color Palette */
+  --primary-cosmic: #00d4ff;
+  --secondary-cosmic: #ff4081;
+  --accent-cosmic: #7c4dff;
+  --warning-cosmic: #ffab00;
+  --danger-cosmic: #ff1744;
+  --success-cosmic: #00e676;
+  --mystic-cosmic: #e91e63;
+  
+  /* Space Background Colors */
+  --bg-space: #0a0a0f;
+  --bg-nebula: rgba(10, 10, 30, 0.9);
+  --bg-starfield: rgba(20, 20, 40, 0.7);
+  --bg-cosmic: rgba(0, 212, 255, 0.1);
+  --bg-void: rgba(30, 30, 60, 0.6);
+  
+  /* Cosmic Text Colors */
+  --text-primary: #e8f4fd;
+  --text-secondary: #b8d4f1;
+  --text-muted: #6b8db5;
+  --text-cosmic: #00d4ff;
+  
+  /* Cosmic Glow Effects */
+  --glow-primary: 0 0 25px var(--primary-cosmic);
+  --glow-secondary: 0 0 25px var(--secondary-cosmic);
+  --glow-accent: 0 0 25px var(--accent-cosmic);
+  --glow-soft: 0 0 15px rgba(0, 212, 255, 0.4);
+  --glow-pulse: 0 0 30px var(--primary-cosmic), 0 0 60px var(--accent-cosmic);
+  
+  --border-cosmic: 2px solid var(--primary-cosmic);
+  --border-hologram: 2px solid rgba(0, 212, 255, 0.4);
+  
+  --font-family: 'Orbitron', 'Courier New', monospace;
+  --font-secondary: 'Rajdhani', 'Arial', sans-serif;
+  
+  --transition-fast: all 0.3s ease;
+  --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-warp: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Import Sci-Fi Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: 
+    radial-gradient(ellipse at center, 
+      rgba(255, 0, 150, 0.4) 0%, 
+      rgba(0, 212, 255, 0.3) 20%, 
+      rgba(124, 77, 255, 0.4) 40%, 
+      rgba(255, 64, 129, 0.3) 60%, 
+      rgba(0, 255, 127, 0.2) 80%, 
+      var(--bg-space) 100%),
+    conic-gradient(from 0deg at 50% 50%, 
+      rgba(255, 0, 150, 0.2), 
+      rgba(0, 212, 255, 0.2), 
+      rgba(124, 77, 255, 0.2), 
+      rgba(255, 64, 129, 0.2), 
+      rgba(0, 255, 127, 0.2), 
+      rgba(255, 0, 150, 0.2)),
+    linear-gradient(135deg, var(--bg-space) 0%, #1a1a2e 30%, #16213e 70%, var(--bg-space) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  animation: wormhole-rotation 20s linear infinite;
+}
+
+@keyframes wormhole-rotation {
+  0% { background-position: 0% 50%, 0deg, 0% 0%; }
+  100% { background-position: 100% 50%, 360deg, 100% 100%; }
+}
+
+/* Animated Cosmic Grid */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 98px,
+      rgba(0, 212, 255, 0.05) 100px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 98px,
+      rgba(255, 0, 150, 0.08) 100px
+    );
+  pointer-events: none;
+  z-index: -1;
+  animation: cosmic-grid-pulse 4s ease-in-out infinite alternate, wormhole-grid-spin 15s linear infinite;
+}
+
+@keyframes cosmic-grid-pulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes wormhole-grid-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Floating Cosmic Particles */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(4px 4px at 25px 35px, rgba(255, 0, 150, 0.8), transparent),
+    radial-gradient(3px 3px at 45px 75px, rgba(0, 255, 127, 0.7), transparent),
+    radial-gradient(2px 2px at 95px 45px, rgba(255, 64, 129, 0.6), transparent),
+    radial-gradient(3px 3px at 135px 85px, rgba(124, 77, 255, 0.8), transparent),
+    radial-gradient(4px 4px at 165px 35px, rgba(0, 212, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 185px 65px, rgba(255, 255, 0, 0.6), transparent);
+  background-repeat: repeat;
+  background-size: 220px 120px;
+  animation: cosmic-drift 25s linear infinite, wormhole-particle-spiral 12s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes cosmic-drift {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  25% { transform: translateY(-15px) translateX(10px) rotate(90deg); }
+  50% { transform: translateY(-5px) translateX(-8px) rotate(180deg); }
+  75% { transform: translateY(8px) translateX(12px) rotate(270deg); }
+  100% { transform: translateY(0px) translateX(0px) rotate(360deg); }
+}
+
+@keyframes wormhole-particle-spiral {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(360deg) scale(1.2); }
+}
+
+/* Wormhole Vortex Effect */
+.cosmic-particles::after {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200%;
+  height: 200%;
+  background: 
+    conic-gradient(from 0deg, 
+      transparent 0deg, 
+      rgba(255, 0, 150, 0.1) 60deg, 
+      transparent 120deg,
+      rgba(0, 212, 255, 0.1) 180deg,
+      transparent 240deg,
+      rgba(124, 77, 255, 0.1) 300deg,
+      transparent 360deg);
+  border-radius: 50%;
+  animation: wormhole-vortex 8s linear infinite;
+  pointer-events: none;
+  z-index: -2;
+}
+
+@keyframes wormhole-vortex {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1.5); }
+}
+/* Screen Management */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.screen.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* Loading Screen */
+#loading-screen {
+  background: 
+    radial-gradient(circle at center, rgba(0, 212, 255, 0.3) 0%, transparent 70%),
+    linear-gradient(45deg, var(--bg-space), #1a1a2e);
+}
+
+.loading-content {
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.loading-content h1 {
+  font-size: 4.5rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, var(--primary-cosmic), var(--accent-cosmic), var(--secondary-cosmic));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px var(--primary-cosmic));
+  animation: cosmic-pulse-glow 2.5s ease-in-out infinite alternate;
+}
+
+.loading-content p {
+  font-family: var(--font-secondary);
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.loading-spinner {
+  width: 70px;
+  height: 70px;
+  border: 4px solid rgba(0, 212, 255, 0.2);
+  border-top: 4px solid var(--primary-cosmic);
+  border-right: 4px solid var(--accent-cosmic);
+  border-radius: 50%;
+  animation: cosmic-spin 1.5s linear infinite;
+  margin: 2rem auto;
+  box-shadow: var(--glow-pulse);
+  position: relative;
+}
+
+.loading-spinner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent-cosmic);
+  border-radius: 50%;
+  animation: cosmic-spin 1s linear infinite reverse;
+}
+
+.loading-progress {
+  width: 300px;
+  height: 4px;
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 10px;
+  margin: 2rem auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-cosmic), var(--accent-cosmic));
+  border-radius: 10px;
+  animation: loading-progress 3s ease-in-out infinite;
+  box-shadow: 0 0 20px var(--primary-cosmic);
+}
+
+@keyframes cosmic-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cosmic-pulse-glow {
+  0% { filter: drop-shadow(0 0 20px var(--primary-cosmic)); }
+  100% { filter: drop-shadow(0 0 50px var(--primary-cosmic)) drop-shadow(0 0 80px var(--accent-cosmic)); }
+}
+
+@keyframes loading-progress {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* Holographic Panels */
+.holo-panel {
+  background: var(--bg-nebula);
+  backdrop-filter: blur(15px);
+  border: var(--border-hologram);
+  border-radius: 20px;
+  box-shadow: 
+    var(--glow-soft),
+    inset 0 2px 0 rgba(0, 212, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 212, 255, 0.15),
+    transparent
+  );
+  animation: holo-scan 4s linear infinite;
+}
+
+.holo-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(124, 77, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+@keyframes holo-scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Main Menu */
+.menu-container {
+  max-width: 750px;
+  width: 90%;
+  padding: 3.5rem;
+  position: relative;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.game-header::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-cosmic), transparent);
+  box-shadow: 0 0 20px var(--primary-cosmic);
+}
+
+.game-header h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, var(--primary-cosmic), var(--accent-cosmic), var(--secondary-cosmic));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px var(--primary-cosmic));
+  animation: cosmic-title-glow 3.5s ease-in-out infinite alternate;
+  position: relative;
+}
+
+.game-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cosmic), transparent);
+  box-shadow: 0 0 15px var(--accent-cosmic);
+}
+
+@keyframes cosmic-title-glow {
+  0% { filter: drop-shadow(0 0 20px var(--primary-cosmic)); }
+  100% { filter: drop-shadow(0 0 50px var(--primary-cosmic)) drop-shadow(0 0 80px var(--accent-cosmic)); }
+}
+
+.tagline {
+  font-family: var(--font-secondary);
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.tagline::before,
+.tagline::after {
+  content: '◆';
+  color: var(--accent-cosmic);
+  margin: 0 1rem;
+  animation: cosmic-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes cosmic-pulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Player Info */
+.player-info {
+  background: var(--bg-starfield);
+  backdrop-filter: blur(20px);
+  padding: 2.5rem;
+  border-radius: 25px;
+  margin-bottom: 2.5rem;
+  border: var(--border-hologram);
+  box-shadow: var(--glow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.player-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 10%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 90% 90%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 25px;
+}
+
+.avatar-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(45deg, var(--primary-cosmic), var(--accent-cosmic));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--bg-space);
+  font-weight: 900;
+  box-shadow: var(--glow-pulse);
+  border: 3px solid var(--primary-cosmic);
+  animation: cosmic-avatar-pulse 3s ease-in-out infinite alternate;
+  position: relative;
+}
+
+.avatar::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 2px solid var(--accent-cosmic);
+  border-radius: 50%;
+  animation: cosmic-ring-rotate 4s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes cosmic-avatar-pulse {
+  0% { box-shadow: 0 0 20px var(--primary-cosmic); }
+  100% { box-shadow: 0 0 40px var(--primary-cosmic), 0 0 80px var(--accent-cosmic); }
+}
+
+@keyframes cosmic-ring-rotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.player-details h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: var(--text-cosmic);
+  text-shadow: 0 0 15px var(--primary-cosmic);
+}
+
+.badges {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: linear-gradient(45deg, var(--accent-cosmic), var(--success-cosmic));
+  color: var(--bg-space);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(124, 77, 255, 0.6);
+  border: 2px solid var(--accent-cosmic);
+  animation: badge-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes badge-glow {
+  0% { box-shadow: 0 0 15px rgba(124, 77, 255, 0.4); }
+  100% { box-shadow: 0 0 25px rgba(124, 77, 255, 0.8); }
+}
+
+/* Auth Section */
+.auth-form {
+  margin-bottom: 2.5rem;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 1.8rem;
+  background: var(--bg-starfield);
+  backdrop-filter: blur(15px);
+  border: var(--border-hologram);
+  border-radius: 20px;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-family: var(--font-secondary);
+  margin-bottom: 1.5rem;
+  transition: var(--transition-warp);
+  position: relative;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--primary-cosmic);
+  box-shadow: var(--glow-pulse);
+  background: rgba(0, 212, 255, 0.08);
+  transform: scale(1.02);
+}
+
+.auth-form input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Cosmic Buttons */
+.btn {
+  padding: 1.5rem 3rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: var(--font-secondary);
+  cursor: pointer;
+  transition: var(--transition-warp);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: var(--transition-smooth);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transition: var(--transition-warp);
+  z-index: -1;
+}
+
+.btn:hover::after {
+  width: 200%;
+  height: 200%;
+}
+
+.btn.primary {
+  background: linear-gradient(45deg, var(--primary-cosmic), var(--accent-cosmic));
+  color: var(--bg-space);
+  border: 3px solid var(--primary-cosmic);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+}
+
+.btn.primary:hover {
+  box-shadow: 0 0 50px var(--primary-cosmic), 0 0 80px var(--accent-cosmic);
+  transform: translateY(-5px) scale(1.05);
+  background: linear-gradient(45deg, var(--accent-cosmic), var(--primary-cosmic));
+}
+
+.btn.secondary {
+  background: var(--bg-starfield);
+  color: var(--text-primary);
+  border: 3px solid var(--primary-cosmic);
+  backdrop-filter: blur(15px);
+}
+
+.btn.secondary:hover {
+  background: rgba(0, 212, 255, 0.15);
+  box-shadow: var(--glow-soft);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn.small {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.btn.muted {
+  background: rgba(255, 23, 68, 0.2);
+  border-color: var(--danger-cosmic);
+  color: var(--danger-cosmic);
+}
+
+.btn.muted:hover {
+  background: rgba(255, 23, 68, 0.3);
+  box-shadow: 0 0 25px var(--danger-cosmic);
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Impact Preview */
+.impact-preview {
+  background: var(--bg-cosmic);
+  backdrop-filter: blur(20px);
+  padding: 2.5rem;
+  border-radius: 25px;
+  text-align: center;
+  border: var(--border-hologram);
+  box-shadow: var(--glow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-preview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 25px;
+}
+
+.impact-preview h3 {
+  margin-bottom: 2rem;
+  color: var(--accent-cosmic);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px var(--accent-cosmic);
+  position: relative;
+  z-index: 1;
+}
+
+.impact-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.stat::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 25px;
+  background: linear-gradient(to bottom, var(--accent-cosmic), transparent);
+  box-shadow: 0 0 10px var(--accent-cosmic);
+}
+
+.stat::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-cosmic), transparent);
+  box-shadow: 0 0 15px var(--primary-cosmic);
+}
+
+.stat .value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent-cosmic);
+  text-shadow: var(--glow-accent);
+  margin-bottom: 0.8rem;
+  animation: stat-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes stat-pulse {
+  0% { transform: scale(1); text-shadow: 0 0 20px var(--accent-cosmic); }
+  100% { transform: scale(1.05); text-shadow: 0 0 30px var(--accent-cosmic), 0 0 50px var(--primary-cosmic); }
+}
+
+.stat .label {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* Game Screen */
+#game-screen {
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 2rem;
+}
+
+.game-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 950px;
+  background: var(--bg-nebula);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 25px;
+  border: var(--border-hologram);
+  box-shadow: var(--glow-soft);
+  position: relative;
+}
+
+.game-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 25px;
+}
+
+.player-scores {
+  display: flex;
+  gap: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.score-item::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary-cosmic), transparent);
+  box-shadow: 0 0 15px var(--primary-cosmic);
+}
+
+.score-item .player-name {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.score-item .score {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--accent-cosmic);
+  text-shadow: var(--glow-accent);
+  animation: score-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes score-glow {
+  0% { text-shadow: 0 0 20px var(--accent-cosmic); }
+  100% { text-shadow: 0 0 40px var(--accent-cosmic), 0 0 60px var(--primary-cosmic); }
+}
+
+.round-info {
+  font-size: 1.4rem;
+  color: var(--primary-cosmic);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: var(--glow-primary);
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+#game-canvas {
+  border: 4px solid var(--primary-cosmic);
+  border-radius: 20px;
+  background: #000814;
+  box-shadow: 
+    var(--glow-pulse),
+    inset 0 0 80px rgba(0, 212, 255, 0.15);
+  position: relative;
+}
+
+#game-canvas::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid var(--accent-cosmic);
+  border-radius: 24px;
+  animation: canvas-border-pulse 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes canvas-border-pulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.02); }
+}
+
+.game-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  background: var(--bg-nebula);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 25px;
+  border: var(--border-hologram);
+  box-shadow: var(--glow-soft);
+  width: 100%;
+  max-width: 950px;
+  position: relative;
+}
+
+.game-controls::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 25px;
+}
+
+.control-hint {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-family: var(--font-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.control-hint p {
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Impact Dashboard */
+.impact-container {
+  max-width: 1300px;
+  width: 90%;
+  padding: 3.5rem;
+  background: var(--bg-nebula);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  box-shadow: var(--glow-soft);
+  border: var(--border-hologram);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.impact-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(124, 77, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 64, 129, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 30px;
+}
+
+.impact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 3px solid rgba(0, 212, 255, 0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.impact-header::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-cosmic), transparent);
+  box-shadow: 0 0 20px var(--accent-cosmic);
+}
+
+.impact-header h2 {
+  font-size: 3rem;
+  color: var(--primary-cosmic);
+  text-shadow: var(--glow-primary);
+  font-weight: 900;
+}
+
+.impact-section {
+  margin-bottom: 3.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.impact-section h3 {
+  color: var(--accent-cosmic);
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: var(--glow-accent);
+  font-weight: 700;
+  position: relative;
+}
+
+.impact-section h3::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  background: var(--accent-cosmic);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--accent-cosmic);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.impact-card {
+  background: var(--bg-starfield);
+  backdrop-filter: blur(15px);
+  padding: 2.5rem;
+  border-radius: 25px;
+  text-align: center;
+  border: var(--border-hologram);
+  box-shadow: var(--glow-soft);
+  transition: var(--transition-warp);
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 25px;
+  opacity: 0;
+  transition: var(--transition-warp);
+}
+
+.impact-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+  border-color: var(--primary-cosmic);
+}
+
+.impact-card:hover::before {
+  opacity: 1;
+}
+
+.impact-card .icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 15px var(--accent-cosmic));
+  animation: icon-float 3s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes icon-float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-5px); }
+}
+
+.impact-card h4 {
+  margin-bottom: 1.2rem;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.impact-card .value {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--accent-cosmic);
+  text-shadow: var(--glow-accent);
+  display: block;
+  margin-bottom: 1.2rem;
+  animation: value-pulse 2.5s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes value-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.impact-card .description {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.badges-section h3 {
+  color: var(--secondary-cosmic);
+  margin-bottom: 2.5rem;
+  text-shadow: 0 0 25px var(--secondary-cosmic);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.badge-card {
+  background: var(--bg-starfield);
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 25px;
+  text-align: center;
+  border: var(--border-hologram);
+  transition: var(--transition-warp);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(124, 77, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 25px;
+}
+
+.badge-card.earned {
+  border-color: var(--success-cosmic);
+  background: rgba(0, 230, 118, 0.15);
+  box-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+}
+
+.badge-card.earned::after {
+  content: '✓';
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: var(--success-cosmic);
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-shadow: 0 0 15px var(--success-cosmic);
+}
+
+.badge-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--glow-soft);
+}
+
+.badge-card .badge-icon {
+  font-size: 3rem;
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 0 15px var(--accent-cosmic));
+  position: relative;
+  z-index: 1;
+}
+
+.badge-card .badge-name {
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.badge-card .badge-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* Game Over Screen */
+.game-over-container {
+  max-width: 650px;
+  width: 90%;
+  padding: 3.5rem;
+  background: var(--bg-nebula);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  box-shadow: var(--glow-soft);
+  border: var(--border-hologram);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-over-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 30px;
+}
+
+.game-over-container h2 {
+  color: var(--primary-cosmic);
+  margin-bottom: 2.5rem;
+  font-size: 3rem;
+  text-shadow: var(--glow-primary);
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+}
+
+.winner-announcement {
+  font-size: 1.8rem;
+  color: var(--success-cosmic);
+  margin-bottom: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 25px var(--success-cosmic);
+  position: relative;
+  z-index: 1;
+}
+
+.scores-summary {
+  background: var(--bg-starfield);
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 20px;
+  margin-bottom: 2.5rem;
+  border: var(--border-hologram);
+  position: relative;
+  z-index: 1;
+}
+
+.score-final {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 0;
+  border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+  font-size: 1.1rem;
+}
+
+.score-final:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.impact-earned {
+  background: var(--bg-cosmic);
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 20px;
+  margin-bottom: 2.5rem;
+  border: var(--border-hologram);
+  position: relative;
+  z-index: 1;
+}
+
+.impact-earned h3 {
+  color: var(--accent-cosmic);
+  margin-bottom: 1.5rem;
+  text-shadow: var(--glow-accent);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.earned-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.earned-stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.earned-stat .icon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 10px var(--accent-cosmic));
+}
+
+.game-over-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom Cosmic Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-space);
+  border-radius: 15px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--primary-cosmic), var(--accent-cosmic));
+  border-radius: 15px;
+  box-shadow: 0 0 15px var(--primary-cosmic);
+  border: 2px solid var(--bg-space);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--accent-cosmic), var(--primary-cosmic));
+  box-shadow: 0 0 25px var(--primary-cosmic);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .game-info {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .player-scores {
+    gap: 2.5rem;
+  }
+  
+  #game-canvas {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+  }
+  
+  .game-controls {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .game-over-buttons {
+    flex-direction: column;
+  }
+  
+  .menu-container {
+    padding: 2.5rem;
+  }
+  
+  .game-header h1 {
+    font-size: 3rem;
+  }
+  
+  .impact-container {
+    padding: 2.5rem;
+  }
+  
+  .impact-stats {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .avatar-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-cosmic: #00d4ff;
+    --secondary-cosmic: #ff4081;
+    --accent-cosmic: #7c4dff;
+    --text-primary: #ffffff;
+    --bg-space: #000000;
+  }
+}
+
+/* Cosmic particle effects for enhanced immersion */
+.cosmic-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cosmic-particles::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 40px 60px, var(--primary-cosmic), transparent),
+    radial-gradient(1px 1px at 80px 120px, var(--accent-cosmic), transparent),
+    radial-gradient(3px 3px at 120px 40px, var(--secondary-cosmic), transparent),
+    radial-gradient(2px 2px at 160px 100px, var(--mystic-cosmic), transparent);
+  background-size: 200px 150px;
+  animation: cosmic-drift 30s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes cosmic-drift {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  33% { transform: translateX(-20px) translateY(-30px) rotate(120deg); }
+  66% { transform: translateX(15px) translateY(-10px) rotate(240deg); }
+  100% { transform: translateX(0) translateY(0) rotate(360deg); }
+}
+
+/* Starfield Background Effect */
+body {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px 2px at 160px 30px, rgba(255,255,255,0.7), transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: starfield-twinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes starfield-twinkle {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
